@@ -314,9 +314,9 @@ fn its_a_line_between_two_3d_points() {
 
 #[test]
 fn a_line_and_a_plane_meet_in_a_point() {
+    // point 0: 1 units at blade 0 (0 radians)
     let p0 = Geonum::new_with_blade(1.0, 0, 0.0, 1.0); // Equivalent of (x=1, y=0, z=0)
 
-    // simplified example: two points in different blade positions
     // point 1: 2 units at blade 0 (0 radians)
     let p1 = Geonum::new_with_blade(2.0, 0, 0.0, 1.0); // Equivalent of (x=2, y=0, z=0)
 
