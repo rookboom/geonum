@@ -313,6 +313,43 @@ fn its_a_line_between_two_3d_points() {
 }
 
 #[test]
+fn a_line_and_a_plane_meet_in_a_point() {
+    let p0 = Geonum::new_with_blade(1.0, 0, 0.0, 1.0); // Equivalent of (x=1, y=0, z=0)
+
+    // simplified example: two points in different blade positions
+    // point 1: 2 units at blade 0 (0 radians)
+    let p1 = Geonum::new_with_blade(2.0, 0, 0.0, 1.0); // Equivalent of (x=2, y=0, z=0)
+
+    // point 2: 3 units at blade 1 (π/2 radians)
+    let p2 = Geonum::new_with_blade(3.0, 1, 0.0, 1.0); // Equivalent of (x=0, y=3, z=0)
+
+    // point 3: 4 units at blade 2 (π radians)
+    let p3 = Geonum::new_with_blade(4.0, 2, 0.0, 1.0); // Equivalent of (x=0, y=0, z=4)
+
+    let line = p0.wedge(&p1); // line through p0 and p1
+    let plane = p1.wedge(&p2).wedge(&p3); // plane through p1, p2, p3
+
+    // A line and a plane meet in a point, in this case point p1 since we know p1 is on both.
+    let intersection = line.meet(&plane);
+
+    println!("\nintersection point is:");
+    println!("  length: {:.3}", intersection.length);
+    println!("  angle: {:.3} rad", intersection.angle.grade_angle());
+    println!("  blade: {}", intersection.angle.blade());
+
+    // the intersection should match point p1
+    println!("\nexpected point p1:");
+    println!("  length: {:.3}", p1.length);
+    println!("  angle: {:.3} rad", p1.angle.grade_angle());
+    println!("  blade: {}", p1.angle.blade());
+
+    assert!(
+        (intersection.length - p1.length).abs() < EPSILON,
+        "intersection should match point p1 length"
+    );
+}
+
+#[test]
 fn it_encodes_moment() {
     // traditional concern: "line not through origin requires non-zero moment in plücker coordinates"
 
